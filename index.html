@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Laboratorio de Consentimiento</title>
+
+    <!-- 1. CÓDIGO DE CONSENTIMIENTO POR DEFECTO -->
+    <!-- Esto debe ir SIEMPRE antes que el script de GTM -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'analytics_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'wait_for_update': 2000
+        });
+    </script>
+
+    <!-- 2. PEGA AQUÍ TU SCRIPT DE GOOGLE TAG MANAGER -->
+    <!-- Reemplaza GTM-XXXXXXX por tu ID -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-T5QB9NW7');</script>
+</head>
+<body>
+
+    <h1>Mi Laboratorio de Tracking 🧪</h1>
+    <p>Si ves esto, tu página local está funcionando.</p>
+
+    <hr>
+
+    <!-- 3. BOTONES PARA SIMULAR UN BANNER DE COOKIES -->
+    <h3>Simulador de Banner (Manual)</h3>
+    <button onclick="gtag('consent', 'update', {'analytics_storage': 'granted', 'ad_storage': 'granted'});">
+        Aceptar Todo
+    </button>
+    
+    <button onclick="gtag('consent', 'update', {'analytics_storage': 'denied', 'ad_storage': 'denied'});">
+        Rechazar Todo
+    </button>
+
+    <hr>
+
+    <p>Mira la consola y el Tag Assistant para ver cómo cambian los estados.</p>
+
+</body>
+</html>
